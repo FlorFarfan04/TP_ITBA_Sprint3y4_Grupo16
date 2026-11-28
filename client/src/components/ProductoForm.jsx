@@ -73,7 +73,7 @@ export default function ProductoForm({ onGuardado }) {
           descripcion: datos.descripcion ?? "",
           precio: datos.precio ?? "",
           stock: datos.stock ?? "",
-          imagenUrl: datos.imagenUrl ?? datos.imagen ?? "",
+          imagenUrl: datos.imagenUrl ?? "",
           medidas: datos.medidas ?? "",
           materiales: datos.materiales ?? "",
           acabado: datos.acabado ?? "",

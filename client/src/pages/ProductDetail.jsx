@@ -9,10 +9,7 @@ function ProductDetail({ producto, onAgregar, onVolver, onEliminar }) {
   const { usuario } = useAuth();
   const esAdmin = usuario?.rol === "admin";
 
-  // Los productos originales usan "imagen"
-  // Los nuevos usan "imagenUrl"
-  const imagenProducto =
-    producto.imagenUrl || producto.imagen || "/img/escritorioCosta.png";
+  const imagenProducto = producto.imagenUrl || "/img/escritorioCosta.png";
 
   const rutaImagen = imagenProducto.startsWith("http")
     ? imagenProducto

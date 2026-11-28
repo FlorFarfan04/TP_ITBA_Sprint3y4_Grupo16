@@ -5,7 +5,7 @@ function ProductCard({ producto, onAgregar, onVerDetalle }) {
     maximumFractionDigits: 0,
   }).format(producto.precio);
 
-  const imagenProducto = producto.imagenUrl || producto.imagen;
+  const imagenProducto = producto.imagenUrl;
 
   const rutaImagen = !imagenProducto
     ? "/img/escritorioCosta.png"

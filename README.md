@@ -54,7 +54,7 @@ Desarrollado con Node.js, Express y Mongoose. Los datos se guardan en **MongoDB 
 | `nombre` | String | Obligatorio |
 | `precio` | Number | Obligatorio, no puede ser negativo |
 | `destacado` | Boolean | Por defecto `false` |
-| `imagen`, `imagenURL`, `medidas`, `materiales`, `acabado`, `descripcion`, `info` | String | Opcionales |
+| `imagenUrl`, `medidas`, `materiales`, `acabado`, `descripcion`, `info` | String | Opcionales |
 | `stock` | Number | Opcional, no puede ser negativo |
 | `createdAt`, `updatedAt` | Date | Automáticos (`timestamps`) |
 

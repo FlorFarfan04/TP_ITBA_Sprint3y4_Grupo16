@@ -55,36 +55,20 @@ async function seed() {
       categoria: categorias[categoriaPorProducto[resto.nombre]],
     }));
 
-    const nombresExistentes = await Product.find(
-      { nombre: { $in: documentos.map((p) => p.nombre) } },
-      { nombre: 1 }
-    );
-
-    const nombres = nombresExistentes.map((p) => p.nombre);
-
-    const productosNuevos = documentos.filter(
-      (p) => !nombres.includes(p.nombre)
-    );
-
-    if (productosNuevos.length === 0) {
-      console.log("Todos los productos originales ya estaban cargados.");
-    } else {
-      const creados = await Product.insertMany(productosNuevos);
-      console.log(
-        `🌱 Se agregaron ${creados.length} productos a ${mongoose.connection.name}`
+    for (const documento of documentos) {
+      await Product.updateOne(
+        { nombre: documento.nombre },
+        {
+          $set: { ...documento },
+          $unset: { imagen: "" },
+        },
+        { upsert: true }
       );
     }
 
-    await Product.bulkWrite(
-      documentos.map((p) => ({
-        updateOne: {
-          filter: { nombre: p.nombre },
-          update: { $set: { categoria: p.categoria } },
-        },
-      }))
+    console.log(
+      `🌱 Procesados ${documentos.length} productos del catálogo (insertados o actualizados in situ, conservando _id).`
     );
-
-    console.log("Categorías asignadas a los productos del catálogo.");
 
     for (const datos of USUARIOS_PRUEBA) {
       const existente = await Usuario.findOne({ email: datos.email });

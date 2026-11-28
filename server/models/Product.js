@@ -4,7 +4,6 @@ const productSchema = new mongoose.Schema(
   {
     destacado: { type: Boolean, default: false },
     nombre: { type: String, required: true, trim: true },
-    imagen: { type: String, trim: true },
     imagenUrl: { type: String, trim: true },
     stock: { type: Number, min: [0, "El stock no puede ser negativo"],},
     medidas: { type: String, trim: true },
