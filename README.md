@@ -127,5 +127,7 @@ Ambos deben estar corriendo a la vez: el proxy de Vite envía las llamadas `/api
 ## Tecnologías utilizadas 
 
 **Frontend:** React, Vite, React Router DOM, JavaScript, HTML, CSS.
+
 **Backend:** Node.js, Express, Mongoose, MongoDB Atlas, CORS, Nodemon, bycrypt, JSON Web Token.
+
 **Despliegue:** Render (backend) y Vercel (frontend).
